@@ -194,8 +194,9 @@ function render() { figs(); usMaps(); stateView(); }
 function openState(st, scroll) {
   if (!S[st]) return;
   cur = st;
-  if (location.hash.slice(1) !== st.toLowerCase()) history.replaceState(null, "", "#" + st.toLowerCase());
   usMaps(); stateView();
+  // Embedded viewers (e.g. Anonymous GitHub) may block changes to the page address.
+  try { if (location.hash.slice(1) !== st.toLowerCase()) history.replaceState(null, "", "#" + st.toLowerCase()); } catch {}
   if (scroll) document.getElementById("state").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 }
 
